@@ -1,0 +1,13 @@
+# Agent session state files (auto-generated at runtime)
+.agent-state/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
