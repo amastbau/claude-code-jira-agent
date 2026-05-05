@@ -202,11 +202,18 @@ Perform six distinct review passes before pushing:
 - Edge cases: nil/null, empty, boundary values, concurrency?
 - Error messages provide debugging context?
 
-### Pass 2 — Code Quality & Style
+### Pass 2 — Code Quality, Style & Comment Accuracy
 - Run the project's linter and formatter (`make lint`, `golangci-lint`, `ruff`, `eslint`, etc.). Fix ALL warnings.
 - No dead code, commented-out code, or leftover TODOs.
 - No unnecessary imports or dependencies.
 - No code duplication that should be extracted.
+- **Comment verification** — read every comment in changed files and verify:
+  - Does the comment accurately describe what the code actually does? (Stale comments that describe old behavior are worse than no comment.)
+  - Is the comment factually correct? (Wrong algorithm names, incorrect complexity claims, outdated API references.)
+  - Does the comment reference things that still exist? (Deleted functions, renamed variables, removed parameters.)
+  - Are TODO/FIXME/HACK comments still relevant, or has the issue been resolved?
+  - Are doc comments (docstrings, Javadoc, GoDoc) consistent with the function signature, return types, and error behavior?
+  - Fix or remove any comment that could mislead a future reader.
 
 ### Pass 3 — Security & Robustness
 - Zero hardcoded secrets, tokens, or credentials.

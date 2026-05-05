@@ -102,7 +102,7 @@ For each acceptance criterion, answer:
 | 3 | [AC text] | ❌ | ❌ | Handler exists but doesn't validate Y |
 ```
 
-### Pass 2 — Code Quality & Style Consistency
+### Pass 2 — Code Quality, Style & Comment Accuracy
 
 - Does the code follow the repo's established patterns?
 - Are there naming inconsistencies?
@@ -110,6 +110,13 @@ For each acceptance criterion, answer:
 - Unnecessary dependencies or imports?
 - Code duplication that should be extracted?
 - Is error handling consistent with the rest of the codebase?
+- **Comment verification** — read every comment in changed files and verify:
+  - Does the comment accurately describe what the code actually does? (Stale comments that describe old behavior are worse than no comment.)
+  - Is the comment factually correct? (Wrong algorithm names, incorrect complexity claims, outdated API references.)
+  - Does the comment reference things that still exist? (Deleted functions, renamed variables, removed parameters.)
+  - Are TODO/FIXME/HACK comments still relevant, or has the issue been resolved?
+  - Are doc comments (docstrings, Javadoc, GoDoc) consistent with the function signature, return types, and error behavior?
+  - Flag any comment that could mislead a future reader as `MAJOR`.
 
 ### Pass 3 — Security & Robustness
 
